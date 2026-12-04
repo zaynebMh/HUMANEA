@@ -1,0 +1,170 @@
+{
+ "assistants-ia-2022": {
+  "duration": 40.62,
+  "cut": 11.5
+ },
+ "crispr-2012": {
+  "duration": 36.1,
+  "cut": 12.02
+ },
+ "intro": {
+  "duration": 17.71,
+  "cut": null
+ },
+ "smartphone-2007": {
+  "duration": 37.75,
+  "cut": 13.27
+ },
+ "raspberry-pi-2012": {
+  "duration": 37.85,
+  "cut": 11.8
+ },
+ "alphago-2016": {
+  "duration": 38.27,
+  "cut": 12.05
+ },
+ "alphafold-2020": {
+  "duration": 41.64,
+  "cut": 13.57
+ },
+ "traducteur-2031": {
+  "duration": 40.02,
+  "cut": 14.07
+ },
+ "ia-un-watt-2036": {
+  "duration": 36.1,
+  "cut": 12.77
+ },
+ "quantique-climat-2042": {
+  "duration": 33.78,
+  "cut": 13.98
+ },
+ "vaccin-hpv-2006": {
+  "duration": 42.16,
+  "cut": 14.28
+ },
+ "peste-bovine-2011": {
+  "duration": 36.88,
+  "cut": 12.36
+ },
+ "arn-messager-2020": {
+  "duration": 41.14,
+  "cut": 12.38
+ },
+ "vaccin-paludisme-2021": {
+  "duration": 37.33,
+  "cut": 13.29
+ },
+ "grippe-universelle-2032": {
+  "duration": 34.48,
+  "cut": 13.66
+ },
+ "depistage-souffle-2038": {
+  "duration": 35.89,
+  "cut": 13.58
+ },
+ "organes-imprimes-2044": {
+  "duration": 31.97,
+  "cut": 11.7
+ },
+ "grande-muraille-verte-2007": {
+  "duration": 36.28,
+  "cut": 12.1
+ },
+ "accord-de-paris-2015": {
+  "duration": 38.53,
+  "cut": 11.85
+ },
+ "solaire-2020": {
+  "duration": 33.93,
+  "cut": 11.64
+ },
+ "couche-ozone-2023": {
+  "duration": 39.78,
+  "cut": 13.33
+ },
+ "traite-haute-mer-2023": {
+  "duration": 37.25,
+  "cut": 11.92
+ },
+ "plastique-circulaire-2034": {
+  "duration": 34.85,
+  "cut": 14.02
+ },
+ "retour-des-coraux-2041": {
+  "duration": 34.48,
+  "cut": 13.14
+ },
+ "forets-2045": {
+  "duration": 30.46,
+  "cut": 10.51
+ },
+ "philae-2014": {
+  "duration": 34.59,
+  "cut": 12.32
+ },
+ "ondes-gravitationnelles-2015": {
+  "duration": 37.98,
+  "cut": 12.89
+ },
+ "image-trou-noir-2019": {
+  "duration": 36.18,
+  "cut": 12.45
+ },
+ "ingenuity-2021": {
+  "duration": 35.42,
+  "cut": 12.93
+ },
+ "james-webb-2022": {
+  "duration": 36.6,
+  "cut": 12.49
+ },
+ "dart-2022": {
+  "duration": 33.07,
+  "cut": 10.62
+ },
+ "base-lunaire-2035": {
+  "duration": 33.46,
+  "cut": 14.78
+ },
+ "radiotelescope-lunaire-2040": {
+  "duration": 32.55,
+  "cut": 13.93
+ },
+ "premiers-pas-mars-2046": {
+  "duration": 35.21,
+  "cut": 12.2
+ },
+ "microcredit-2006": {
+  "duration": 32.97,
+  "cut": 11.0
+ },
+ "nuit-de-l-info-2007": {
+  "duration": 35.19,
+  "cut": 9.8
+ },
+ "mooc-2012": {
+  "duration": 37.02,
+  "cut": 11.72
+ },
+ "objectifs-developpement-durable-2015": {
+  "duration": 36.08,
+  "cut": 14.82
+ },
+ "notre-dame-2024": {
+  "duration": 32.34,
+  "cut": 11.71
+ },
+ "ecoles-connectees-2033": {
+  "duration": 32.68,
+  "cut": 11.95
+ },
+ "reseau-reparateurs-2038": {
+  "duration": 34.98,
+  "cut": 13.62
+ },
+ "fin-extreme-pauvrete-2043": {
+  "duration": 34.09,
+  "cut": 12.89
+ }
+}

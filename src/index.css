@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+/* Le thème nuit s'active avec la classe .dark sur <html> (ou .theme-dark sur une zone). */
+@custom-variant dark (&:where(.dark, .dark *, .theme-dark, .theme-dark *));
+
+/* ------------------------------------------------------------------
+   HUMANÉA — jetons de design, tirés du logo
+   Jour : marbre ivoire, encre bleu nuit, feuille d'or.
+   Nuit : bleu nuit profond, ivoire, or.
+   Chaque salle a son pigment classique : lapis-lazuli, porphyre, vert-de-gris, outremer, ocre d'or.
+   Le passé vérifié est gravé (lapis) ; le futur imaginé est esquissé (outremer, pointillés).
+------------------------------------------------------------------- */
+@theme {
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", "Didot", Georgia, serif;
+  --font-caps: "Cinzel Variable", "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-sans: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-legible: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* Jour (noms conservés : abyss = fond, night = surface, ink = encre) */
+  --color-abyss: #f6f1e7;
+  --color-night: #fffcf6;
+  --color-night-2: #efe7d8;
+  --color-ink: #0f1b2d;
+  --color-mist: #5c564b;
+  --color-gold: #c9a24a;
+  --color-gold-ink: #7d5a12;
+  --color-violet: #4f3f9a;
+  --color-violet-soft: #4f3f9a;
+  --color-cyan: #2b5594;
+  --color-line: rgb(15 27 45 / 0.12);
+  --color-line-strong: rgb(15 27 45 / 0.26);
+  --color-gold-line: rgb(169 128 52 / 0.45);
+  --color-fill-soft: rgb(15 27 45 / 0.03);
+  --color-fill: rgb(15 27 45 / 0.055);
+  --color-fill-strong: rgb(15 27 45 / 0.1);
+  --color-verified: #1f5b8a;
+  --color-good: #2f6b3a;
+  --color-bad: #a12f3d;
+  --color-heart: #9a2f4a;
+
+  --shadow-card: 0 1px 2px rgb(60 45 20 / 0.06), 0 18px 40px -22px rgb(60 45 20 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(60 45 20 / 0.08), 0 34px 60px -26px rgb(125 90 18 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@property --holo-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --fs-scale: 1;
+  --font-body: var(--font-sans);
+  color-scheme: light;
+  --glass-bg: rgb(255 252 246 / 0.82);
+  --header-bg: rgb(250 246 238 / 0.88);
+  --vein-color: rgb(140 118 82 / 0.38);
+  --gold-leaf: linear-gradient(100deg, #8a6420 0%, #c9a24a 30%, #f1dc9e 50%, #c9a24a 70%, #8a6420 100%);
+  --holo-text: linear-gradient(100deg, #0f1b2d 0%, #0f1b2d 40%, #7d5a12 75%, #0f1b2d 100%);
+  --page-glow:
+    radial-gradient(60rem 36rem at 85% -10%, rgb(201 162 74 / 0.16), transparent 62%),
+    radial-gradient(50rem 32rem at -10% 15%, rgb(43 85 148 / 0.06), transparent 60%);
+  /* Pigment de chaque salle pour le texte (lisible sur ivoire) */
+  --ink-tech: #2b5594;
+  --ink-health: #9a3442;
+  --ink-planet: #2c6b5b;
+  --ink-space: #4448a8;
+  --ink-society: #7d5a12;
+}
+
+html.dark,
+.theme-dark {
+  color-scheme: dark;
+  --color-abyss: #0a1220;
+  --color-night: #111c30;
+  --color-night-2: #182640;
+  --color-ink: #f1e9d6;
+  --color-mist: #b8b0a0;
+  --color-gold: #d9b56a;
+  --color-gold-ink: #e3c77f;
+  --color-violet: #8f86e0;
+  --color-violet-soft: #c3bdf5;
+  --color-cyan: #9cbcf0;
+  --color-line: rgb(241 233 214 / 0.12);
+  --color-line-strong: rgb(241 233 214 / 0.3);
+  --color-gold-line: rgb(217 181 106 / 0.45);
+  --color-fill-soft: rgb(241 233 214 / 0.04);
+  --color-fill: rgb(241 233 214 / 0.08);
+  --color-fill-strong: rgb(241 233 214 / 0.14);
+  --color-verified: #a9cdf2;
+  --color-good: #9fd8a8;
+  --color-bad: #f0a3ac;
+  --color-heart: #f2a6bd;
+  --shadow-card: 0 18px 40px -22px rgb(0 0 0 / 0.75);
+  --shadow-lift: 0 30px 70px -26px rgb(217 181 106 / 0.35);
+  --glass-bg: rgb(17 28 48 / 0.82);
+  --header-bg: rgb(10 18 32 / 0.86);
+  --vein-color: rgb(217 181 106 / 0.13);
+  --holo-text: linear-gradient(100deg, #f1e9d6 0%, #f1e9d6 40%, #e3c77f 75%, #f1e9d6 100%);
+  --page-glow:
+    radial-gradient(70rem 40rem at 85% -15%, rgb(217 181 106 / 0.12), transparent 60%),
+    radial-gradient(50rem 32rem at -10% 5%, rgb(68 72 168 / 0.12), transparent 60%);
+  --ink-tech: #9cbcf0;
+  --ink-health: #eda3ad;
+  --ink-planet: #8fd1bf;
+  --ink-space: #b9bcf4;
+  --ink-society: #e8c87a;
+}
+
+@layer base {
+  html {
+    font-size: calc(100% * var(--fs-scale));
+    background: var(--color-abyss);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html.fs-1 { --fs-scale: 1.125; }
+  html.fs-2 { --fs-scale: 1.25; }
+  html.fs-3 { --fs-scale: 1.4; }
+  html.legible-font { --font-body: var(--font-legible); }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-abyss);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    transition: background-color 0.4s ease;
+  }
+  /* lumière dorée + veines de marbre, fixes derrière tout le site */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: var(--page-glow);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--vein-color);
+    -webkit-mask: url("./assets/marble-veins.webp") center / cover no-repeat;
+    mask: url("./assets/marble-veins.webp") center / cover no-repeat;
+  }
+  ::selection { background: rgb(201 162 74 / 0.35); }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.005em; }
+  p { text-wrap: pretty; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.reduce-motion) { scroll-behavior: smooth; }
+  }
+}
+
+/* Réglages d'accessibilité appliqués sur <html> */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html.readable-spacing body { letter-spacing: 0.02em; word-spacing: 0.08em; }
+html.readable-spacing p,
+html.readable-spacing li { line-height: 1.85; }
+html.high-contrast { --color-mist: #2a2a2a; --color-line: rgb(15 27 45 / 0.5); --vein-color: transparent; }
+html.high-contrast.dark { --color-mist: #efe9dc; --color-line: rgb(241 233 214 / 0.5); }
+html.high-contrast .glass {
+  background: var(--color-night) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.high-contrast a:not([class*="rounded"]) { text-decoration: underline; }
+
+/* ---------- Utilitaires maison ---------- */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--color-gold-line);
+}
+
+/* Inscriptions en capitales romaines, comme sur le logo. */
+@utility caps {
+  font-family: var(--font-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+
+/* Filet doré qui s'efface aux extrémités. */
+@utility gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold) 20%, var(--color-gold) 80%, transparent);
+}
+
+/* Texte à la feuille d'or. */
+@utility text-gold-leaf {
+  background: var(--gold-leaf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cadre de tableau : filet doré + liseré intérieur. */
+@utility frame {
+  border: 1px solid var(--color-gold-line);
+  box-shadow: inset 0 0 0 5px var(--color-night), inset 0 0 0 6px var(--color-gold-line), var(--shadow-card);
+}
+
+/* Les salles sont des portes de temple : une arche. */
+@utility arch {
+  border-radius: 999px 999px 0.5rem 0.5rem;
+}
+
+/* Bordure dorée animée : signature du futur imaginé. */
+@utility holo {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--holo-angle), #8a6420, #f1dc9e, #c9a24a, #4f3f9a, #c9a24a, #f1dc9e, #8a6420);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+    animation: holo-spin 6s linear infinite;
+  }
+}
+
+@utility text-holo {
+  background: var(--holo-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Inclinaison 3D d'une carte au passage de la souris (variables posées par useTilt). */
+@utility tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.4s ease;
+  will-change: transform;
+  &[data-tilting="true"] {
+    transition: transform 0.08s linear, box-shadow 0.4s ease;
+    box-shadow: var(--shadow-lift);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(26rem circle at var(--gx, 50%) var(--gy, 0%), rgb(255 236 190 / 0.45), transparent 45%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  &[data-tilting="true"]::after { opacity: 1; }
+}
+html.reduce-motion .tilt { transform: none !important; }
+
+/* Lien de navigation : soulignement doré qui s'ouvre depuis le centre. */
+@utility nav-link {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: 0.35rem;
+    height: 1px;
+    background: var(--color-gold);
+    transition: left 0.35s var(--ease-out-expo), right 0.35s var(--ease-out-expo);
+  }
+  &:hover::after,
+  &[aria-current="page"]::after {
+    left: 0.9rem;
+    right: 0.9rem;
+  }
+}
+
+/* Reflet qui balaie un bouton au survol. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px auto -2px -60%;
+    width: 45%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgb(241 220 158 / 0.55), transparent);
+    transition: left 0.7s var(--ease-out-expo);
+    pointer-events: none;
+  }
+  &:hover::after { left: 120%; }
+}
+
+/* Icônes qui s'animent quand la souris passe sur leur carte. */
+@keyframes icon-pop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.25) rotate(-12deg); }
+  65% { transform: scale(0.95) rotate(8deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+.icon-anim { transform-box: fill-box; transform-origin: center; display: inline-block; }
+.group:hover .icon-anim,
+.group:focus-visible .icon-anim,
+.icon-anim:hover {
+  animation: icon-pop 0.7s var(--ease-spring) forwards;
+}
+.art-emblem { transform-box: fill-box; transform-origin: center; transition: transform 0.6s var(--ease-spring); }
+.group:hover .art-emblem,
+.group:focus-within .art-emblem { transform: scale(1.12) rotate(-6deg); }
+.art-pattern { transform-box: view-box; transform-origin: center; transition: transform 1.4s var(--ease-out-expo); }
+.group:hover .art-pattern { transform: scale(1.08) rotate(1.5deg); }
+
+@keyframes holo-spin { to { --holo-angle: 360deg; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+.portal-ring { transform-origin: 50% 50%; transform-box: view-box; }
+.portal-ring--a { animation: spin-slow 60s linear infinite; }
+.portal-ring--b { animation: spin-reverse 42s linear infinite; }
+.portal-ring--c { animation: spin-slow 28s linear infinite; }
+.portal-core { transform-origin: 50% 50%; transform-box: view-box; animation: breathe 6s ease-in-out infinite; }
+
+/* ---------- Curseur de la Time Machine ---------- */
+.time-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.time-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ink-tech) 0%, var(--ink-tech) 50%, var(--color-violet) 50%, var(--color-violet) 100%);
+}
+.time-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ink-tech) 0%, var(--ink-tech) 50%, var(--color-violet) 50%, var(--color-violet) 100%);
+}
+.time-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1dc9e, #c9a24a 55%, #8a6420);
+  border: 3px solid var(--color-night);
+  box-shadow: 0 0 0 1px #8a6420, 0 6px 18px rgb(125 90 18 / 0.5);
+  transition: transform 0.2s var(--ease-spring);
+}
+.time-range:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.time-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1dc9e, #c9a24a 55%, #8a6420);
+  border: 3px solid var(--color-night);
+  box-shadow: 0 0 0 1px #8a6420, 0 6px 18px rgb(125 90 18 / 0.5);
+}
+.time-range:focus-visible { outline-offset: 6px; }
+
+dialog::backdrop { background: rgb(10 18 32 / 0.55); backdrop-filter: blur(6px); }
+
+/* ---------- Galerie Renaissance : images qui bougent, lettrines, collages ---------- */
+/* Couleur du papier de la page, figée au niveau de <html> : une section sombre ne la change pas. */
+html { --page-paper: var(--color-abyss); }
+@keyframes kb-a {
+  0% { transform: scale(1.05) translate3d(0, 0, 0); }
+  100% { transform: scale(1.17) translate3d(-2.2%, -1.6%, 0); }
+}
+@keyframes kb-b {
+  0% { transform: scale(1.16) translate3d(2%, 1.2%, 0); }
+  100% { transform: scale(1.05) translate3d(-1%, 0, 0); }
+}
+@keyframes kb-c {
+  0% { transform: scale(1.02); }
+  100% { transform: scale(1.12) translate3d(1.5%, -1.5%, 0); }
+}
+.kenburns {
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation-duration: 28s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-fill-mode: both;
+}
+.kenburns-a { animation-name: kb-a; }
+.kenburns-b { animation-name: kb-b; animation-duration: 34s; }
+.kenburns-c { animation-name: kb-c; animation-duration: 22s; }
+
+@keyframes float-idle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+.float-idle { animation: float-idle 7s ease-in-out infinite; }
+
+.swash {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 2.3em;
+  line-height: 0.5;
+  vertical-align: -0.2em;
+  margin-right: 0.03em;
+  color: #e3c77f;
+}
+
+/* Photo d'une carte : zoom lent au survol */
+.photo-zoom img { transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.group:hover .photo-zoom img, .group:focus-within .photo-zoom img { transform: scale(1.07); }
+html.reduce-motion .group:hover .photo-zoom img { transform: none; }
+
+/* L'en-tête flottant se pose sur les tableaux : on laisse de la place au contenu du héros. */
+html[data-header="overlay"] .under-header { padding-top: calc(var(--under-header-base, 3.5rem) + 4.5rem); }
+@media (min-width: 40rem) {
+  html[data-header="overlay"] .under-header { padding-top: calc(var(--under-header-base, 3.5rem) + 5.5rem); }
+}
+
+/* ---------- Animations au défilement (voir ScrollReveal) ---------- */
+.sr {
+  --sr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.9s var(--sr-ease) var(--sr-d, 0ms),
+    translate 1s var(--sr-ease) var(--sr-d, 0ms),
+    scale 1.1s var(--sr-ease) var(--sr-d, 0ms),
+    clip-path 1.15s var(--sr-ease) var(--sr-d, 0ms);
+}
+.sr-up { opacity: 0; translate: 0 42px; }
+.sr-up.sr-in { opacity: 1; translate: 0 0; }
+
+/* Titres : un rideau qui se lève, le texte monte un peu.
+   (Une fine bande reste « visible » pour que l'IntersectionObserver voie encore l'élément.) */
+.sr-mask { opacity: 0; clip-path: inset(0 -10% 94% -10%); translate: 0 0.35em; }
+.sr-mask.sr-in { opacity: 1; clip-path: inset(-60% -10% -40% -10%); translate: 0 0; }
+
+/* Filets dorés : ils se dessinent depuis le centre */
+.sr-draw { scale: 0 1; }
+.sr-draw.sr-in { scale: 1 1; }
+
+/* Photos et tableaux des cartes : léger zoom arrière en arrivant */
+.sr-up img { transition: scale 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--sr-d, 0ms), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.sr-up:not(.sr-in) img { scale: 1.14; }
+
+html.reduce-motion .sr { opacity: 1 !important; translate: none !important; clip-path: none !important; scale: none !important; }

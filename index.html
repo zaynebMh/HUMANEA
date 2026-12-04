@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HUMANÉA, le musée des grandes réussites de l'humanité, de 2006 à 2046 : vingt ans de réussites vérifiées, vingt ans d'avenir imaginé. Nuit de l'Info 2026." />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>HUMANÉA — Le musée des grandes réussites de l’humanité</title>
+    <script>
+      // Applique le thème enregistré avant le premier affichage (évite un flash).
+      try {
+        var saved = JSON.parse(localStorage.getItem('humanea-v1') || '{}');
+        if (saved.state && saved.state.settings && saved.state.settings.theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>HUMANÉA a besoin de JavaScript pour ouvrir ses salles. Activez-le puis rechargez la page.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
